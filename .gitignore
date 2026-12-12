@@ -1,0 +1,12 @@
+sim/work/
+sim/transcript
+sim/*.wlf
+sim/*.vvp
+sim/obj_dir/
+fpga/de1soc/db/
+fpga/de1soc/incremental_db/
+fpga/de1soc/output_files/
+fpga/de1soc/*.qws
+librelane/runs/*
+!librelane/runs/.keep
+__pycache__/

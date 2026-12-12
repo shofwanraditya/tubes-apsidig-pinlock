@@ -1,0 +1,575 @@
+# no  op     arg   exp_state  cnt tries  catatan
+   0  PRESS      A  IDLE         0     0  tombol non-digit di IDLE diabaikan
+   1  PRESS      #  IDLE         0     0  tombol non-digit di IDLE diabaikan
+   2  PRESS      B  IDLE         0     0  tombol non-digit di IDLE diabaikan
+   3  PRESS      1  ENTRY        1     0  PIN benar -> UNLOCKED
+   4  PRESS      2  ENTRY        2     0  PIN benar -> UNLOCKED
+   5  PRESS      3  ENTRY        3     0  PIN benar -> UNLOCKED
+   6  PRESS      4  ENTRY        4     0  PIN benar -> UNLOCKED
+   7  PRESS      #  UNLOCKED     0     0  PIN benar -> UNLOCKED
+   8  WAIT   360ms  IDLE         0     0  relock otomatis
+   9  PRESS      1  ENTRY        1     0  PIN salah -> WRONG
+  10  PRESS      1  ENTRY        2     0  PIN salah -> WRONG
+  11  PRESS      1  ENTRY        3     0  PIN salah -> WRONG
+  12  PRESS      1  ENTRY        4     0  PIN salah -> WRONG
+  13  PRESS      #  WRONG        0     1  PIN salah -> WRONG
+  14  WAIT   210ms  IDLE         0     1  WRONG -> IDLE
+  15  PRESS      1  ENTRY        1     1  batal dengan *
+  16  PRESS      2  ENTRY        2     1  batal dengan *
+  17  PRESS      *  IDLE         0     1  batal dengan *
+  18  PRESS      9  ENTRY        1     1  isi sebagian
+  19  PRESS      8  ENTRY        2     1  isi sebagian
+  20  WAIT   460ms  IDLE         0     1  timeout input -> IDLE
+  21  PRESS      1  ENTRY        1     1  PIN pendek -> WRONG (salah ke-2)
+  22  PRESS      2  ENTRY        2     1  PIN pendek -> WRONG (salah ke-2)
+  23  PRESS      #  WRONG        0     2  PIN pendek -> WRONG (salah ke-2)
+  24  WAIT   210ms  IDLE         0     2  
+  25  PRESS      0  ENTRY        1     2  salah ke-3 -> LOCKOUT
+  26  PRESS      0  ENTRY        2     2  salah ke-3 -> LOCKOUT
+  27  PRESS      0  ENTRY        3     2  salah ke-3 -> LOCKOUT
+  28  PRESS      0  ENTRY        4     2  salah ke-3 -> LOCKOUT
+  29  PRESS      #  LOCKOUT      0     3  salah ke-3 -> LOCKOUT
+  30  PRESS      1  LOCKOUT      0     3  tombol diabaikan selama LOCKOUT
+  31  PRESS      2  LOCKOUT      0     3  tombol diabaikan selama LOCKOUT
+  32  PRESS      3  LOCKOUT      0     3  tombol diabaikan selama LOCKOUT
+  33  PRESS      4  LOCKOUT      0     3  tombol diabaikan selama LOCKOUT
+  34  PRESS      #  LOCKOUT      0     3  tombol diabaikan selama LOCKOUT
+  35  WAIT   660ms  IDLE         0     0  LOCKOUT selesai, tries = 0
+  36  PRESS      1  ENTRY        1     0  PIN benar
+  37  PRESS      2  ENTRY        2     0  PIN benar
+  38  PRESS      3  ENTRY        3     0  PIN benar
+  39  PRESS      4  ENTRY        4     0  PIN benar
+  40  PRESS      #  UNLOCKED     0     0  PIN benar
+  41  PRESS      B  UNLOCKED     0     0  tombol B diabaikan saat UNLOCKED
+  42  PRESS      D  IDLE         0     0  kunci manual dengan D
+  43  PRESS      1  ENTRY        1     0  buka lalu kunci dengan *
+  44  PRESS      2  ENTRY        2     0  buka lalu kunci dengan *
+  45  PRESS      3  ENTRY        3     0  buka lalu kunci dengan *
+  46  PRESS      4  ENTRY        4     0  buka lalu kunci dengan *
+  47  PRESS      #  UNLOCKED     0     0  buka lalu kunci dengan *
+  48  PRESS      *  IDLE         0     0  buka lalu kunci dengan *
+  49  PRESS      1  ENTRY        1     0  masuk SET_PIN
+  50  PRESS      2  ENTRY        2     0  masuk SET_PIN
+  51  PRESS      3  ENTRY        3     0  masuk SET_PIN
+  52  PRESS      4  ENTRY        4     0  masuk SET_PIN
+  53  PRESS      #  UNLOCKED     0     0  masuk SET_PIN
+  54  PRESS      A  SET_PIN      0     0  masuk SET_PIN
+  55  PRESS      5  SET_PIN      1     0  # dengan PIN belum lengkap diabaikan
+  56  PRESS      6  SET_PIN      2     0  # dengan PIN belum lengkap diabaikan
+  57  PRESS      #  SET_PIN      2     0  # dengan PIN belum lengkap diabaikan
+  58  PRESS      7  SET_PIN      3     0  PIN baru 5678 disimpan
+  59  PRESS      8  SET_PIN      4     0  PIN baru 5678 disimpan
+  60  PRESS      #  IDLE         0     0  PIN baru 5678 disimpan
+  61  PRESS      1  ENTRY        1     0  PIN lama ditolak
+  62  PRESS      2  ENTRY        2     0  PIN lama ditolak
+  63  PRESS      3  ENTRY        3     0  PIN lama ditolak
+  64  PRESS      4  ENTRY        4     0  PIN lama ditolak
+  65  PRESS      #  WRONG        0     1  PIN lama ditolak
+  66  WAIT   210ms  IDLE         0     1  
+  67  PRESS      5  ENTRY        1     1  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  68  PRESS      6  ENTRY        2     1  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  69  PRESS      7  ENTRY        3     1  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  70  PRESS      8  ENTRY        4     1  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  71  PRESS      9  ENTRY        4     1  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  72  PRESS      0  ENTRY        4     1  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  73  PRESS      #  UNLOCKED     0     0  digit lebih dari PIN_LEN diabaikan, PIN 5678 benar
+  74  PRESS      A  SET_PIN      0     0  batal SET_PIN -> UNLOCKED
+  75  PRESS      1  SET_PIN      1     0  batal SET_PIN -> UNLOCKED
+  76  PRESS      2  SET_PIN      2     0  batal SET_PIN -> UNLOCKED
+  77  PRESS      *  UNLOCKED     0     0  batal SET_PIN -> UNLOCKED
+  78  PRESS      A  SET_PIN      0     0  SET_PIN lalu diam
+  79  PRESS      9  SET_PIN      1     0  SET_PIN lalu diam
+  80  WAIT   460ms  IDLE         0     0  timeout SET_PIN -> IDLE, PIN tetap
+  81  PRESS      5  ENTRY        1     0  PIN 5678 masih berlaku
+  82  PRESS      6  ENTRY        2     0  PIN 5678 masih berlaku
+  83  PRESS      7  ENTRY        3     0  PIN 5678 masih berlaku
+  84  PRESS      8  ENTRY        4     0  PIN 5678 masih berlaku
+  85  PRESS      #  UNLOCKED     0     0  PIN 5678 masih berlaku
+  86  PRESS      A  SET_PIN      0     0  kembalikan PIN ke 1234
+  87  PRESS      1  SET_PIN      1     0  kembalikan PIN ke 1234
+  88  PRESS      2  SET_PIN      2     0  kembalikan PIN ke 1234
+  89  PRESS      3  SET_PIN      3     0  kembalikan PIN ke 1234
+  90  PRESS      4  SET_PIN      4     0  kembalikan PIN ke 1234
+  91  PRESS      #  IDLE         0     0  kembalikan PIN ke 1234
+  92  PRESS      1  ENTRY        1     0  acak: PIN benar
+  93  PRESS      2  ENTRY        2     0  acak: PIN benar
+  94  PRESS      3  ENTRY        3     0  acak: PIN benar
+  95  PRESS      4  ENTRY        4     0  acak: PIN benar
+  96  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+  97  PRESS      3  UNLOCKED     0     0  acak: tombol
+  98  WAIT   500ms  IDLE         0     0  acak: tunggu
+  99  PRESS      D  IDLE         0     0  acak: tombol
+ 100  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 101  WAIT   350ms  IDLE         0     0  acak: tunggu
+ 102  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 103  PRESS      0  ENTRY        1     0  acak: tombol
+ 104  PRESS      3  ENTRY        2     0  acak: tombol
+ 105  PRESS      3  ENTRY        3     0  acak: tombol
+ 106  PRESS      #  WRONG        0     1  acak: tombol
+ 107  PRESS      6  WRONG        0     1  acak: tombol
+ 108  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 109  PRESS      B  IDLE         0     1  acak: tombol
+ 110  WAIT   200ms  IDLE         0     1  acak: tunggu
+ 111  WAIT   700ms  IDLE         0     1  acak: tunggu
+ 112  PRESS      2  ENTRY        1     1  acak: tombol
+ 113  PRESS      2  ENTRY        2     1  acak: tombol
+ 114  PRESS      9  ENTRY        3     1  acak: tombol
+ 115  PRESS      4  ENTRY        4     1  acak: tombol
+ 116  WAIT   700ms  IDLE         0     1  acak: tunggu
+ 117  PRESS      9  ENTRY        1     1  acak: tombol
+ 118  PRESS      1  ENTRY        2     1  acak: PIN benar
+ 119  PRESS      2  ENTRY        3     1  acak: PIN benar
+ 120  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 121  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 122  PRESS      #  WRONG        0     2  acak: PIN benar
+ 123  PRESS      B  WRONG        0     2  acak: tombol
+ 124  WAIT    98ms  IDLE         0     2  geser agar jauh dari timeout
+ 125  PRESS      2  ENTRY        1     2  acak: tombol
+ 126  PRESS      #  LOCKOUT      0     3  acak: tombol
+ 127  WAIT   350ms  LOCKOUT      0     3  acak: tunggu
+ 128  PRESS      #  LOCKOUT      0     3  acak: tombol
+ 129  PRESS      8  LOCKOUT      0     3  acak: tombol
+ 130  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 131  WAIT   350ms  IDLE         0     0  acak: tunggu
+ 132  PRESS      0  ENTRY        1     0  acak: tombol
+ 133  PRESS      4  ENTRY        2     0  acak: tombol
+ 134  WAIT   700ms  IDLE         0     0  acak: tunggu
+ 135  PRESS      3  ENTRY        1     0  acak: tombol
+ 136  PRESS      D  ENTRY        1     0  acak: tombol
+ 137  PRESS      #  WRONG        0     1  acak: tombol
+ 138  WAIT    30ms  WRONG        0     1  acak: tunggu
+ 139  PRESS      *  WRONG        0     1  acak: tombol
+ 140  WAIT    68ms  IDLE         0     1  geser agar jauh dari timeout
+ 141  PRESS      8  ENTRY        1     1  acak: tombol
+ 142  PRESS      9  ENTRY        2     1  acak: tombol
+ 143  PRESS      #  WRONG        0     2  acak: tombol
+ 144  WAIT   350ms  IDLE         0     2  acak: tunggu
+ 145  PRESS      9  ENTRY        1     2  acak: tombol
+ 146  WAIT    30ms  ENTRY        1     2  acak: tunggu
+ 147  PRESS      1  ENTRY        2     2  acak: PIN benar
+ 148  PRESS      2  ENTRY        3     2  acak: PIN benar
+ 149  PRESS      3  ENTRY        4     2  acak: PIN benar
+ 150  PRESS      4  ENTRY        4     2  acak: PIN benar
+ 151  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 152  PRESS      *  LOCKOUT      0     3  acak: tombol
+ 153  WAIT   350ms  LOCKOUT      0     3  acak: tunggu
+ 154  PRESS      6  LOCKOUT      0     3  acak: tombol
+ 155  PRESS      #  LOCKOUT      0     3  acak: tombol
+ 156  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 157  PRESS      #  IDLE         0     0  acak: tombol
+ 158  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 159  PRESS      1  ENTRY        1     0  acak: tombol
+ 160  WAIT   200ms  ENTRY        1     0  acak: tunggu
+ 161  PRESS      3  ENTRY        2     0  acak: tombol
+ 162  PRESS      8  ENTRY        3     0  acak: tombol
+ 163  PRESS      5  ENTRY        4     0  acak: tombol
+ 164  WAIT   700ms  IDLE         0     0  acak: tunggu
+ 165  PRESS      2  ENTRY        1     0  acak: tombol
+ 166  PRESS      #  WRONG        0     1  acak: tombol
+ 167  PRESS      6  WRONG        0     1  acak: tombol
+ 168  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 169  PRESS      D  IDLE         0     1  acak: tombol
+ 170  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 171  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 172  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 173  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 174  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 175  WAIT    30ms  UNLOCKED     0     0  acak: tunggu
+ 176  PRESS      1  UNLOCKED     0     0  acak: PIN benar
+ 177  PRESS      2  UNLOCKED     0     0  acak: PIN benar
+ 178  PRESS      3  UNLOCKED     0     0  acak: PIN benar
+ 179  PRESS      4  UNLOCKED     0     0  acak: PIN benar
+ 180  WAIT    68ms  IDLE         0     0  geser agar jauh dari timeout
+ 181  PRESS      #  IDLE         0     0  acak: PIN benar
+ 182  PRESS      2  ENTRY        1     0  acak: tombol
+ 183  PRESS      6  ENTRY        2     0  acak: tombol
+ 184  PRESS      1  ENTRY        3     0  acak: PIN benar
+ 185  PRESS      2  ENTRY        4     0  acak: PIN benar
+ 186  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 187  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 188  PRESS      #  WRONG        0     1  acak: PIN benar
+ 189  PRESS      8  WRONG        0     1  acak: tombol
+ 190  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 191  PRESS      B  IDLE         0     1  acak: tombol
+ 192  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 193  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 194  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 195  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 196  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 197  PRESS      #  UNLOCKED     0     0  acak: tombol
+ 198  PRESS      4  UNLOCKED     0     0  acak: tombol
+ 199  PRESS      #  UNLOCKED     0     0  acak: tombol
+ 200  PRESS      9  UNLOCKED     0     0  acak: tombol
+ 201  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 202  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 203  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 204  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 205  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 206  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 207  PRESS      4  UNLOCKED     0     0  acak: tombol
+ 208  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 209  PRESS      D  IDLE         0     0  acak: tombol
+ 210  PRESS      4  ENTRY        1     0  acak: tombol
+ 211  PRESS      6  ENTRY        2     0  acak: tombol
+ 212  PRESS      3  ENTRY        3     0  acak: tombol
+ 213  PRESS      2  ENTRY        4     0  acak: tombol
+ 214  PRESS      1  ENTRY        4     0  acak: PIN benar
+ 215  PRESS      2  ENTRY        4     0  acak: PIN benar
+ 216  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 217  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 218  PRESS      #  WRONG        0     1  acak: PIN benar
+ 219  PRESS      B  WRONG        0     1  acak: tombol
+ 220  WAIT    30ms  WRONG        0     1  acak: tunggu
+ 221  WAIT    68ms  IDLE         0     1  geser agar jauh dari timeout
+ 222  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 223  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 224  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 225  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 226  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 227  PRESS      9  UNLOCKED     0     0  acak: tombol
+ 228  PRESS      3  UNLOCKED     0     0  acak: tombol
+ 229  PRESS      *  IDLE         0     0  acak: tombol
+ 230  PRESS      5  ENTRY        1     0  acak: tombol
+ 231  PRESS      1  ENTRY        2     0  acak: PIN benar
+ 232  PRESS      2  ENTRY        3     0  acak: PIN benar
+ 233  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 234  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 235  PRESS      #  WRONG        0     1  acak: PIN benar
+ 236  PRESS      D  WRONG        0     1  acak: tombol
+ 237  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 238  PRESS      *  IDLE         0     1  acak: tombol
+ 239  PRESS      2  ENTRY        1     1  acak: tombol
+ 240  PRESS      1  ENTRY        2     1  acak: tombol
+ 241  PRESS      1  ENTRY        3     1  acak: PIN benar
+ 242  PRESS      2  ENTRY        4     1  acak: PIN benar
+ 243  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 244  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 245  PRESS      #  WRONG        0     2  acak: PIN benar
+ 246  WAIT    30ms  WRONG        0     2  acak: tunggu
+ 247  PRESS      1  WRONG        0     2  acak: tombol
+ 248  WAIT    68ms  IDLE         0     2  geser agar jauh dari timeout
+ 249  PRESS      6  ENTRY        1     2  acak: tombol
+ 250  PRESS      0  ENTRY        2     2  acak: tombol
+ 251  PRESS      1  ENTRY        3     2  acak: PIN benar
+ 252  PRESS      2  ENTRY        4     2  acak: PIN benar
+ 253  PRESS      3  ENTRY        4     2  acak: PIN benar
+ 254  PRESS      4  ENTRY        4     2  acak: PIN benar
+ 255  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 256  PRESS      4  LOCKOUT      0     3  acak: tombol
+ 257  PRESS      1  LOCKOUT      0     3  acak: PIN benar
+ 258  PRESS      2  LOCKOUT      0     3  acak: PIN benar
+ 259  PRESS      3  LOCKOUT      0     3  acak: PIN benar
+ 260  PRESS      4  LOCKOUT      0     3  acak: PIN benar
+ 261  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 262  WAIT   350ms  IDLE         0     0  acak: tunggu
+ 263  PRESS      D  IDLE         0     0  acak: tombol
+ 264  WAIT   350ms  IDLE         0     0  acak: tunggu
+ 265  PRESS      B  IDLE         0     0  acak: tombol
+ 266  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 267  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 268  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 269  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 270  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 271  PRESS      D  IDLE         0     0  acak: tombol
+ 272  PRESS      5  ENTRY        1     0  acak: tombol
+ 273  PRESS      #  WRONG        0     1  acak: tombol
+ 274  PRESS      8  WRONG        0     1  acak: tombol
+ 275  WAIT   100ms  IDLE         0     1  acak: tunggu
+ 276  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 277  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 278  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 279  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 280  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 281  WAIT   350ms  IDLE         0     0  acak: tunggu
+ 282  PRESS      D  IDLE         0     0  acak: tombol
+ 283  PRESS      5  ENTRY        1     0  acak: tombol
+ 284  WAIT   200ms  ENTRY        1     0  acak: tunggu
+ 285  WAIT   200ms  IDLE         0     0  acak: tunggu
+ 286  PRESS      6  ENTRY        1     0  acak: tombol
+ 287  PRESS      1  ENTRY        2     0  acak: PIN benar
+ 288  PRESS      2  ENTRY        3     0  acak: PIN benar
+ 289  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 290  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 291  PRESS      #  WRONG        0     1  acak: PIN benar
+ 292  PRESS      6  WRONG        0     1  acak: tombol
+ 293  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 294  PRESS      8  ENTRY        1     1  acak: tombol
+ 295  PRESS      4  ENTRY        2     1  acak: tombol
+ 296  PRESS      1  ENTRY        3     1  acak: PIN benar
+ 297  PRESS      2  ENTRY        4     1  acak: PIN benar
+ 298  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 299  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 300  PRESS      #  WRONG        0     2  acak: PIN benar
+ 301  PRESS      D  WRONG        0     2  acak: tombol
+ 302  WAIT    98ms  IDLE         0     2  geser agar jauh dari timeout
+ 303  PRESS      1  ENTRY        1     2  acak: PIN benar
+ 304  PRESS      2  ENTRY        2     2  acak: PIN benar
+ 305  PRESS      3  ENTRY        3     2  acak: PIN benar
+ 306  PRESS      4  ENTRY        4     2  acak: PIN benar
+ 307  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 308  PRESS      B  UNLOCKED     0     0  acak: tombol
+ 309  PRESS      5  UNLOCKED     0     0  acak: tombol
+ 310  PRESS      3  UNLOCKED     0     0  acak: tombol
+ 311  PRESS      8  UNLOCKED     0     0  acak: tombol
+ 312  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 313  PRESS      2  ENTRY        1     0  acak: tombol
+ 314  PRESS      A  ENTRY        1     0  acak: tombol
+ 315  PRESS      1  ENTRY        2     0  acak: PIN benar
+ 316  PRESS      2  ENTRY        3     0  acak: PIN benar
+ 317  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 318  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 319  PRESS      #  WRONG        0     1  acak: PIN benar
+ 320  PRESS      0  WRONG        0     1  acak: tombol
+ 321  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 322  PRESS      8  ENTRY        1     1  acak: tombol
+ 323  PRESS      0  ENTRY        2     1  acak: tombol
+ 324  PRESS      1  ENTRY        3     1  acak: PIN benar
+ 325  PRESS      2  ENTRY        4     1  acak: PIN benar
+ 326  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 327  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 328  PRESS      #  WRONG        0     2  acak: PIN benar
+ 329  PRESS      1  WRONG        0     2  acak: PIN benar
+ 330  WAIT    98ms  IDLE         0     2  geser agar jauh dari timeout
+ 331  PRESS      2  ENTRY        1     2  acak: PIN benar
+ 332  PRESS      3  ENTRY        2     2  acak: PIN benar
+ 333  PRESS      4  ENTRY        3     2  acak: PIN benar
+ 334  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 335  PRESS      3  LOCKOUT      0     3  acak: tombol
+ 336  PRESS      B  LOCKOUT      0     3  acak: tombol
+ 337  PRESS      *  LOCKOUT      0     3  acak: tombol
+ 338  PRESS      1  LOCKOUT      0     3  acak: tombol
+ 339  WAIT   200ms  LOCKOUT      0     3  acak: tunggu
+ 340  PRESS      *  LOCKOUT      0     3  acak: tombol
+ 341  PRESS      3  LOCKOUT      0     3  acak: tombol
+ 342  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 343  PRESS      8  ENTRY        1     0  acak: tombol
+ 344  PRESS      B  ENTRY        1     0  acak: tombol
+ 345  PRESS      1  ENTRY        2     0  acak: PIN benar
+ 346  PRESS      2  ENTRY        3     0  acak: PIN benar
+ 347  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 348  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 349  PRESS      #  WRONG        0     1  acak: PIN benar
+ 350  PRESS      0  WRONG        0     1  acak: tombol
+ 351  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 352  PRESS      A  IDLE         0     1  acak: tombol
+ 353  PRESS      3  ENTRY        1     1  acak: tombol
+ 354  PRESS      D  ENTRY        1     1  acak: tombol
+ 355  PRESS      0  ENTRY        2     1  acak: tombol
+ 356  PRESS      A  ENTRY        2     1  acak: tombol
+ 357  PRESS      1  ENTRY        3     1  acak: PIN benar
+ 358  PRESS      2  ENTRY        4     1  acak: PIN benar
+ 359  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 360  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 361  PRESS      #  WRONG        0     2  acak: PIN benar
+ 362  PRESS      1  WRONG        0     2  acak: PIN benar
+ 363  WAIT    98ms  IDLE         0     2  geser agar jauh dari timeout
+ 364  PRESS      2  ENTRY        1     2  acak: PIN benar
+ 365  PRESS      3  ENTRY        2     2  acak: PIN benar
+ 366  PRESS      4  ENTRY        3     2  acak: PIN benar
+ 367  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 368  WAIT   100ms  LOCKOUT      0     3  acak: tunggu
+ 369  PRESS      3  LOCKOUT      0     3  acak: tombol
+ 370  PRESS      1  LOCKOUT      0     3  acak: PIN benar
+ 371  PRESS      2  LOCKOUT      0     3  acak: PIN benar
+ 372  PRESS      3  LOCKOUT      0     3  acak: PIN benar
+ 373  PRESS      4  LOCKOUT      0     3  acak: PIN benar
+ 374  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 375  PRESS      9  LOCKOUT      0     3  acak: tombol
+ 376  PRESS      1  LOCKOUT      0     3  acak: PIN benar
+ 377  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 378  PRESS      2  ENTRY        1     0  acak: PIN benar
+ 379  PRESS      3  ENTRY        2     0  acak: PIN benar
+ 380  PRESS      4  ENTRY        3     0  acak: PIN benar
+ 381  PRESS      #  WRONG        0     1  acak: PIN benar
+ 382  PRESS      B  WRONG        0     1  acak: tombol
+ 383  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 384  PRESS      C  IDLE         0     1  acak: tombol
+ 385  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 386  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 387  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 388  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 389  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 390  PRESS      7  UNLOCKED     0     0  acak: tombol
+ 391  WAIT   100ms  UNLOCKED     0     0  acak: tunggu
+ 392  PRESS      C  UNLOCKED     0     0  acak: tombol
+ 393  WAIT   100ms  IDLE         0     0  acak: tunggu
+ 394  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 395  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 396  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 397  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 398  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 399  PRESS      1  UNLOCKED     0     0  acak: PIN benar
+ 400  PRESS      2  UNLOCKED     0     0  acak: PIN benar
+ 401  PRESS      3  UNLOCKED     0     0  acak: PIN benar
+ 402  PRESS      4  UNLOCKED     0     0  acak: PIN benar
+ 403  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 404  PRESS      #  IDLE         0     0  acak: PIN benar
+ 405  PRESS      D  IDLE         0     0  acak: tombol
+ 406  PRESS      A  IDLE         0     0  acak: tombol
+ 407  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 408  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 409  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 410  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 411  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 412  PRESS      2  UNLOCKED     0     0  acak: tombol
+ 413  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 414  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 415  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 416  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 417  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 418  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 419  WAIT   500ms  IDLE         0     0  acak: tunggu
+ 420  WAIT   200ms  IDLE         0     0  acak: tunggu
+ 421  PRESS      A  IDLE         0     0  acak: tombol
+ 422  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 423  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 424  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 425  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 426  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 427  WAIT   700ms  IDLE         0     0  acak: tunggu
+ 428  WAIT   350ms  IDLE         0     0  acak: tunggu
+ 429  PRESS      1  ENTRY        1     0  acak: PIN benar
+ 430  PRESS      2  ENTRY        2     0  acak: PIN benar
+ 431  PRESS      3  ENTRY        3     0  acak: PIN benar
+ 432  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 433  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 434  PRESS      1  UNLOCKED     0     0  acak: PIN benar
+ 435  PRESS      2  UNLOCKED     0     0  acak: PIN benar
+ 436  PRESS      3  UNLOCKED     0     0  acak: PIN benar
+ 437  PRESS      4  UNLOCKED     0     0  acak: PIN benar
+ 438  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 439  PRESS      #  IDLE         0     0  acak: PIN benar
+ 440  PRESS      4  ENTRY        1     0  acak: tombol
+ 441  WAIT   390ms  IDLE         0     0  acak: tunggu
+ 442  PRESS      B  IDLE         0     0  acak: tombol
+ 443  WAIT   100ms  IDLE         0     0  acak: tunggu
+ 444  PRESS      8  ENTRY        1     0  acak: tombol
+ 445  PRESS      6  ENTRY        2     0  acak: tombol
+ 446  PRESS      *  IDLE         0     0  acak: tombol
+ 447  PRESS      #  IDLE         0     0  acak: tombol
+ 448  WAIT   700ms  IDLE         0     0  acak: tunggu
+ 449  PRESS      6  ENTRY        1     0  acak: tombol
+ 450  PRESS      1  ENTRY        2     0  acak: PIN benar
+ 451  PRESS      2  ENTRY        3     0  acak: PIN benar
+ 452  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 453  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 454  PRESS      #  WRONG        0     1  acak: PIN benar
+ 455  PRESS      #  WRONG        0     1  acak: tombol
+ 456  WAIT   200ms  IDLE         0     1  acak: tunggu
+ 457  WAIT   500ms  IDLE         0     1  acak: tunggu
+ 458  PRESS      1  ENTRY        1     1  acak: tombol
+ 459  PRESS      2  ENTRY        2     1  acak: tombol
+ 460  PRESS      8  ENTRY        3     1  acak: tombol
+ 461  PRESS      1  ENTRY        4     1  acak: PIN benar
+ 462  PRESS      2  ENTRY        4     1  acak: PIN benar
+ 463  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 464  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 465  PRESS      #  WRONG        0     2  acak: PIN benar
+ 466  PRESS      0  WRONG        0     2  acak: tombol
+ 467  WAIT    98ms  IDLE         0     2  geser agar jauh dari timeout
+ 468  PRESS      9  ENTRY        1     2  acak: tombol
+ 469  PRESS      C  ENTRY        1     2  acak: tombol
+ 470  PRESS      5  ENTRY        2     2  acak: tombol
+ 471  WAIT    30ms  ENTRY        2     2  acak: tunggu
+ 472  PRESS      1  ENTRY        3     2  acak: PIN benar
+ 473  PRESS      2  ENTRY        4     2  acak: PIN benar
+ 474  PRESS      3  ENTRY        4     2  acak: PIN benar
+ 475  PRESS      4  ENTRY        4     2  acak: PIN benar
+ 476  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 477  PRESS      A  LOCKOUT      0     3  acak: tombol
+ 478  PRESS      9  LOCKOUT      0     3  acak: tombol
+ 479  PRESS      1  LOCKOUT      0     3  acak: PIN benar
+ 480  PRESS      2  LOCKOUT      0     3  acak: PIN benar
+ 481  PRESS      3  LOCKOUT      0     3  acak: PIN benar
+ 482  PRESS      4  LOCKOUT      0     3  acak: PIN benar
+ 483  PRESS      #  LOCKOUT      0     3  acak: PIN benar
+ 484  PRESS      6  LOCKOUT      0     3  acak: tombol
+ 485  PRESS      1  LOCKOUT      0     3  acak: PIN benar
+ 486  PRESS      2  LOCKOUT      0     3  acak: PIN benar
+ 487  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 488  PRESS      3  ENTRY        1     0  acak: PIN benar
+ 489  PRESS      4  ENTRY        2     0  acak: PIN benar
+ 490  PRESS      #  WRONG        0     1  acak: PIN benar
+ 491  PRESS      9  WRONG        0     1  acak: tombol
+ 492  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 493  PRESS      C  IDLE         0     1  acak: tombol
+ 494  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 495  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 496  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 497  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 498  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 499  PRESS      0  UNLOCKED     0     0  acak: tombol
+ 500  WAIT   700ms  IDLE         0     0  acak: tunggu
+ 501  PRESS      D  IDLE         0     0  acak: tombol
+ 502  PRESS      5  ENTRY        1     0  acak: tombol
+ 503  PRESS      0  ENTRY        2     0  acak: tombol
+ 504  PRESS      1  ENTRY        3     0  acak: PIN benar
+ 505  PRESS      2  ENTRY        4     0  acak: PIN benar
+ 506  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 507  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 508  PRESS      #  WRONG        0     1  acak: PIN benar
+ 509  PRESS      5  WRONG        0     1  acak: tombol
+ 510  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 511  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 512  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 513  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 514  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 515  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 516  PRESS      1  UNLOCKED     0     0  acak: PIN benar
+ 517  PRESS      2  UNLOCKED     0     0  acak: PIN benar
+ 518  PRESS      3  UNLOCKED     0     0  acak: PIN benar
+ 519  PRESS      4  UNLOCKED     0     0  acak: PIN benar
+ 520  WAIT    98ms  IDLE         0     0  geser agar jauh dari timeout
+ 521  PRESS      #  IDLE         0     0  acak: PIN benar
+ 522  PRESS      0  ENTRY        1     0  acak: tombol
+ 523  WAIT    30ms  ENTRY        1     0  acak: tunggu
+ 524  PRESS      6  ENTRY        2     0  acak: tombol
+ 525  PRESS      7  ENTRY        3     0  acak: tombol
+ 526  PRESS      1  ENTRY        4     0  acak: PIN benar
+ 527  PRESS      2  ENTRY        4     0  acak: PIN benar
+ 528  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 529  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 530  PRESS      #  WRONG        0     1  acak: PIN benar
+ 531  WAIT   350ms  IDLE         0     1  acak: tunggu
+ 532  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 533  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 534  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 535  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 536  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 537  WAIT    30ms  UNLOCKED     0     0  acak: tunggu
+ 538  PRESS      9  UNLOCKED     0     0  acak: tombol
+ 539  PRESS      B  UNLOCKED     0     0  acak: tombol
+ 540  PRESS      #  UNLOCKED     0     0  acak: tombol
+ 541  PRESS      1  UNLOCKED     0     0  acak: PIN benar
+ 542  WAIT    68ms  IDLE         0     0  geser agar jauh dari timeout
+ 543  PRESS      2  ENTRY        1     0  acak: PIN benar
+ 544  PRESS      3  ENTRY        2     0  acak: PIN benar
+ 545  PRESS      4  ENTRY        3     0  acak: PIN benar
+ 546  PRESS      #  WRONG        0     1  acak: PIN benar
+ 547  PRESS      B  WRONG        0     1  acak: tombol
+ 548  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 549  PRESS      *  IDLE         0     1  acak: tombol
+ 550  WAIT   200ms  IDLE         0     1  acak: tunggu
+ 551  PRESS      1  ENTRY        1     1  acak: PIN benar
+ 552  PRESS      2  ENTRY        2     1  acak: PIN benar
+ 553  PRESS      3  ENTRY        3     1  acak: PIN benar
+ 554  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 555  PRESS      #  UNLOCKED     0     0  acak: PIN benar
+ 556  WAIT    30ms  UNLOCKED     0     0  acak: tunggu
+ 557  WAIT   200ms  UNLOCKED     0     0  acak: tunggu
+ 558  WAIT    68ms  IDLE         0     0  geser agar jauh dari timeout
+ 559  PRESS      7  ENTRY        1     0  acak: tombol
+ 560  PRESS      1  ENTRY        2     0  acak: PIN benar
+ 561  PRESS      2  ENTRY        3     0  acak: PIN benar
+ 562  PRESS      3  ENTRY        4     0  acak: PIN benar
+ 563  PRESS      4  ENTRY        4     0  acak: PIN benar
+ 564  PRESS      #  WRONG        0     1  acak: PIN benar
+ 565  PRESS      A  WRONG        0     1  acak: tombol
+ 566  WAIT    98ms  IDLE         0     1  geser agar jauh dari timeout
+ 567  PRESS      #  IDLE         0     1  acak: tombol
+ 568  PRESS      5  ENTRY        1     1  acak: tombol
+ 569  PRESS      1  ENTRY        2     1  acak: PIN benar
+ 570  PRESS      2  ENTRY        3     1  acak: PIN benar
+ 571  PRESS      3  ENTRY        4     1  acak: PIN benar
+ 572  PRESS      4  ENTRY        4     1  acak: PIN benar
+ 573  PRESS      #  WRONG        0     2  acak: PIN benar

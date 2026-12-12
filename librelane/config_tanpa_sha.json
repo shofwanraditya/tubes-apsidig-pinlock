@@ -1,0 +1,33 @@
+{
+    "DESIGN_NAME": "pin_lock_core",
+    "VERILOG_FILES": [
+        "dir::../src/sha256_core.sv",
+        "dir::../src/tick_gen.sv",
+        "dir::../src/keypad_scanner.sv",
+        "dir::../src/pin_lock_ctrl.sv",
+        "dir::../src/pin_lock_datapath.sv",
+        "dir::../src/pin_lock_core.sv"
+    ],
+    "SYNTH_PARAMETERS": ["USE_SHA256=0"],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 20,
+
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 180, 180],
+    "PL_TARGET_DENSITY_PCT": 50,
+
+    "PDN_VOFFSET": 5,
+    "PDN_HOFFSET": 5,
+    "PDN_VWIDTH": 2,
+    "PDN_HWIDTH": 2,
+    "PDN_VPITCH": 30,
+    "PDN_HPITCH": 30,
+    "PDN_SKIPTRIM": true,
+
+    "RUN_LINTER": true,
+
+    "pdk::gf180mcu*": {
+        "DIE_AREA": [0, 0, 300, 300],
+        "PL_TARGET_DENSITY_PCT": 45
+    }
+}
