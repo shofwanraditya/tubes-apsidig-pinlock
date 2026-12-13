@@ -38,10 +38,11 @@ Hasil: `docs/hasil_fpga.md` (Quartus), `docs/hasil_librelane.md` (LibreLane run 
 | Item | Status |
 |---|---|
 | RTL core (8 state FSM utama + 4 state FSM scanner) | selesai |
-| `sha256_core` (PIN disimpan sebagai hash) | selesai, 44 vektor PASS |
+| `sha256_core` (PIN disimpan sebagai hash, 2 clock per ronde, 129 siklus) | selesai, 44 vektor / 221 pemeriksaan PASS |
 | Verilator lint `-Wall` (varian SHA dan tanpa SHA) | bersih |
 | Testbench vs golden model (574 vektor, 3357 pemeriksaan), kedua varian | PASS |
 | Coverage FSM: 8/8 state, 15/15 transisi, scanner 4/4 | 100% |
-| Sintesis Yosys generik: tanpa latch | OK (SHA: 6858 sel / 1115 FF, tanpa SHA: 675 sel / 100 FF) |
-| Wrapper DE1-SoC + constraint | siap dikompilasi di Quartus |
-| LibreLane Sky130 | config siap, belum dijalankan |
+| Quartus DE1-SoC (Cyclone V), 50 MHz | 1072 ALM (3%), 1680 register, 0 M10K/DSP/PLL, Fmax 121,09 MHz |
+| LibreLane Sky130A, 40 MHz, varian SHA-256 | DRC 0, LVS clean, setup WS +8,66 ns (ss), TNS 0, hold +0,097 ns; 13228 sel, die 488 x 499 um, 5,55 mW |
+| LibreLane Sky130A, 40 MHz, varian tanpa SHA | DRC 0, LVS clean, setup WS +11,65 ns; 977 sel, die 180 x 180 um, 0,39 mW |
+| Perbandingan FPGA vs ASIC | `docs/perbandingan_fpga_asic.md` |
