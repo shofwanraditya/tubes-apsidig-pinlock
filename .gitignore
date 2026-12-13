@@ -10,3 +10,16 @@ fpga/de1soc/*.qws
 librelane/runs/*
 !librelane/runs/.keep
 __pycache__/
+librelane/hasil/*/*
+!librelane/hasil/*/gds
+!librelane/hasil/*/nl
+!librelane/hasil/*/sdc
+!librelane/hasil/*/metrics.json
+!librelane/hasil/*/metrics.csv
+librelane/hasil/*/*
+!librelane/hasil/*/gds
+!librelane/hasil/*/nl
+!librelane/hasil/*/sdc
+!librelane/hasil/*/metrics.json
+!librelane/hasil/*/metrics.csv
+fpga/de1soc/c5_pin_model_dump.txt

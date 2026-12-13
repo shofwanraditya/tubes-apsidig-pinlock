@@ -108,7 +108,7 @@ State (enum `state_t`, 3 bit):
 | 4 | `S_WRONG` | `error = 1` | `ERR_MS` |
 | 5 | `S_LOCKOUT` | `alarm = 1` | `LOCK_MS` |
 | 6 | `S_SET_PIN` | terbuka secara logis, menunggu PIN baru | `ENTRY_TO_MS` sejak digit terakhir |
-| 7 | `S_HASH` | terkunci, menunggu `sha256_core` (66 siklus, 1,3 µs di 50 MHz) | tidak ada |
+| 7 | `S_HASH` | terkunci, menunggu `sha256_core` (sekitar 131 siklus, 2,6 µs di 50 MHz) | tidak ada |
 
 Register tambahan di control path: `set_mode_q` (0 = hash untuk verifikasi, 1 = hash untuk PIN baru).
 
@@ -175,7 +175,7 @@ Input kolom disinkronkan dengan 2 flip-flop. Tekanan dua kolom sekaligus tidak m
 
 Untuk apa: register PIN tidak lagi menyimpan PIN asli. Saat PIN dimasukkan, core menghitung SHA-256 dari `SALT ‖ digit PIN (ASCII)` lalu membandingkan hasilnya dengan hash tersimpan. Saat ganti PIN, yang disimpan adalah hash PIN baru. Bila isi register dibaca (misalnya lewat scan chain atau probing), yang terlihat hanya hash.
 
-Arsitektur: iteratif, satu ronde per clock, 64 ronde. Message schedule disimpan sebagai jendela geser 16 kata (512 bit) sehingga tidak perlu memori 64 kata. Konstanta K berupa tabel logika (portable, tanpa ROM vendor). Hanya satu blok yang didukung, cukup untuk salt 8 byte + PIN sampai 47 digit.
+Arsitektur: iteratif, satu ronde per DUA clock (fase 0 menghitung T1, T2 dan W[t+16] ke register; fase 1 memperbarui a..h dan jendela W), 64 ronde, ditambah 1 siklus finalisasi yang menyimpan digest ke register, total 129 siklus. Pemecahan ini dibuat untuk menutup timing ASIC di corner ss Sky130 (lihat `hasil_librelane.md`, run 4 sampai 7). Jumlah h + K[t] + W[t] juga dihitung satu ronde lebih awal (register `hkw_q`). Message schedule disimpan sebagai jendela geser 16 kata (512 bit) sehingga tidak perlu memori 64 kata. Konstanta K berupa tabel logika (portable, tanpa ROM vendor). Hanya satu blok yang didukung, cukup untuk salt 8 byte + PIN sampai 47 digit.
 
 Format pesan untuk PIN 4 digit (96 bit) dalam satu blok 512 bit:
 
@@ -187,7 +187,7 @@ Format pesan untuk PIN 4 digit (96 bit) dalam satu blok 512 bit:
 | 414..64 | nol |
 | 63..0 | panjang pesan = 96 |
 
-Antarmuka: `start`, `block[511:0]` → `busy`, `done` (pulsa), `digest[255:0]` (stabil sampai `start` berikutnya).
+Antarmuka: `start`, `block[511:0]` → `busy`, `done` (pulsa), `digest[255:0]` (register, stabil sampai hash berikutnya selesai).
 
 Batasan yang perlu disebut di laporan:
 - SHA-256 adalah fungsi hash satu arah, bukan enkripsi. Data yang di-hash tidak bisa dikembalikan ke bentuk aslinya, jadi modul ini cocok untuk menyimpan password/PIN, tetapi tidak untuk menyimpan data pengguna yang nanti perlu dibaca lagi. Untuk itu diperlukan cipher seperti AES atau XTEA.
@@ -252,7 +252,7 @@ Tabel antarmuka wrapper `de1soc_pin_lock_top`:
 - Testbench `tb/pin_lock_core_tb.sv` memakai model keypad dengan pantulan kontak, membandingkan setiap vektor dengan DUT, memeriksa tepat satu `key_valid` per tekanan dengan kode yang benar, dan mencatat coverage state/transisi.
 
 Hasil saat ini:
-- `sha256_core`: 44 vektor, 221 pemeriksaan lulus (digest, 64 siklus, pulsa done, start saat busy diabaikan).
+- `sha256_core`: 44 vektor, 221 pemeriksaan lulus (digest, 129 siklus, pulsa done, start saat busy diabaikan).
 - `pin_lock_core` dengan SHA-256: 574 vektor, 3357 pemeriksaan lulus; coverage 8/8 state, 15/15 transisi, 4/4 state scanner.
 - `pin_lock_core` tanpa SHA-256: hasil sama, PASS.
 - Uji mutasi: batas `tries_last` diubah → 290 kegagalan; satu konstanta K SHA-256 diubah 1 bit → FAIL. Testbench memang menangkap kesalahan.

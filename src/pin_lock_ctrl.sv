@@ -45,7 +45,7 @@ module pin_lock_ctrl
         S_WRONG    = 3'd4,  // PIN salah, tampil error selama ERR_MS
         S_LOCKOUT  = 3'd5,  // terlalu banyak salah, blokir LOCK_MS
         S_SET_PIN  = 3'd6,  // memasukkan PIN baru
-        S_HASH     = 3'd7   // menunggu hash buffer (SHA-256: 64 siklus)
+        S_HASH     = 3'd7   // menunggu hash buffer (SHA-256: 129 siklus)
     } state_t;
 
     // Pemilih batas waktu timer (harus sama dengan pin_lock_datapath)

@@ -9,12 +9,16 @@
         "dir::../src/pin_lock_core.sv"
     ],
     "CLOCK_PORT": "clk",
-    "CLOCK_PERIOD": 20,
-
+    "CLOCK_PERIOD": 25,
+    "SYNTH_PARAMETERS": ["CLK_FREQ_HZ=40000000"],
+    "EXTRA_EXCLUDED_CELLS": [
+        "sky130_fd_sc_hd__clkdlybuf4s*",
+        "sky130_fd_sc_hd__dlymetal6s*",
+        "sky130_fd_sc_hd__dlygate4sd*"
+    ],
     "FP_SIZING": "relative",
     "FP_CORE_UTIL": 40,
     "PL_TARGET_DENSITY_PCT": 50,
-
     "PDN_VOFFSET": 5,
     "PDN_HOFFSET": 5,
     "PDN_VWIDTH": 2,
@@ -22,14 +26,16 @@
     "PDN_VPITCH": 40,
     "PDN_HPITCH": 40,
     "PDN_SKIPTRIM": true,
-
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+    "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
+    "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.2,
     "RUN_LINTER": true,
-
     "pdk::sky130*": {
-        "CLOCK_PERIOD": 20
+        "CLOCK_PERIOD": 25
     },
     "pdk::gf180mcu*": {
-        "CLOCK_PERIOD": 20,
+        "CLOCK_PERIOD": 25,
         "FP_CORE_UTIL": 35,
         "PL_TARGET_DENSITY_PCT": 45
     }

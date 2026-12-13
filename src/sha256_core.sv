@@ -2,11 +2,23 @@
 // sha256_core.sv
 // Inti hash SHA-256 (FIPS 180-4) untuk SATU blok pesan 512 bit.
 //
-// Arsitektur iteratif: satu ronde kompresi per siklus clock, 64 ronde.
+// Arsitektur iteratif: satu ronde kompresi per DUA siklus clock, 64 ronde.
 //   - start (1 siklus) memuat blok, menginisialisasi a..h dengan H0
-//   - busy = 1 selama 64 siklus ronde
-//   - done = pulsa 1 siklus setelah ronde ke-64; digest valid sejak done
-//     dan tetap stabil sampai start berikutnya
+//   - busy = 1 selama 64 x 2 siklus ronde + 1 siklus finalisasi (129 siklus)
+//   - done = pulsa 1 siklus setelah finalisasi; digest valid sejak done
+//     dan tetap stabil (disimpan di register) sampai hash berikutnya selesai
+// Optimasi timing (untuk menutup timing ASIC di corner ss Sky130):
+//   - Fase 0 (phase_q = 0): T1, T2 dan W[t+16] dihitung lalu disimpan di
+//     register t1_q, t2_q, wn_q.
+//   - Fase 1 (phase_q = 1): a = T1 + T2, e = d + T1, geser register kerja
+//     dan jendela W. Jalur kombinasional terpanjang turun dari sekitar
+//     5 operand berurutan menjadi 3 operand.
+//   - h + K[t] + W[t] dihitung satu ronde lebih awal (register hkw_q),
+//     dan K[t+1] diambil dari tabel satu ronde lebih awal (register k_q).
+//   - Digest akhir (a..h + H0) dihitung di siklus finalisasi dan disimpan
+//     di register digest, sehingga penjumlah digest tidak berada di jalur
+//     yang sama dengan pembanding PIN di datapath.
+// Latensi 129 siklus = 2,6 us pada 50 MHz, tidak terasa bagi pengguna keypad.
 // Message schedule W disimpan sebagai jendela geser 16 kata (512 bit),
 // sehingga tidak perlu memori 64 kata. Konstanta K berupa tabel logika
 // (bukan SRAM/ROM vendor), jadi modul tetap portable untuk FPGA dan ASIC.
@@ -129,6 +141,12 @@ module sha256_core (
     logic [511:0] w_q;        // jendela W[t..t+15], W[t] di bit teratas
     logic [31:0]  a_q, b_q, c_q, d_q, e_q, f_q, g_q, h_q;
     logic [5:0]   rnd_q;      // nomor ronde 0..63
+    logic         phase_q;    // 0 = hitung T1/T2, 1 = perbarui register kerja
+    logic         fin_q;      // 1 = siklus finalisasi digest
+    logic [31:0]  hkw_q;      // h + K[t] + W[t] untuk ronde saat ini
+    logic [31:0]  k_q;        // K[t+1], disiapkan satu ronde lebih awal
+    logic [31:0]  t1_q, t2_q; // T1 dan T2 hasil fase 0
+    logic [31:0]  wn_q;       // W[t+16] hasil fase 0
 
     // Kata-kata jendela yang dipakai
     logic [31:0] w0, w1, w9, w14;
@@ -138,61 +156,88 @@ module sha256_core (
     assign w14 = w_q[63:32];
 
     // ------------------------------------------------------------------
-    // Satu ronde kompresi (kombinasional)
+    // Logika ronde (kombinasional)
     // ------------------------------------------------------------------
-    logic [31:0] ch, maj, t1, t2, w_new;
+    logic [31:0] ch, maj, t1, t2, w_new, hkw_next, hkw_first;
     always_comb begin
         ch    = (e_q & f_q) ^ (~e_q & g_q);
         maj   = (a_q & b_q) ^ (a_q & c_q) ^ (b_q & c_q);
-        t1    = h_q + big_sigma1(e_q) + ch + k_const(rnd_q) + w0;
+        // T1 = h + S1(e) + Ch(e,f,g) + K[t] + W[t]; bagian h + K + W sudah di hkw_q
+        t1    = hkw_q + big_sigma1(e_q) + ch;
         t2    = big_sigma0(a_q) + maj;
         // W[t+16] = s1(W[t+14]) + W[t+9] + s0(W[t+1]) + W[t]
         w_new = small_sigma1(w14) + w9 + small_sigma0(w1) + w0;
+        // Untuk ronde t+1: h(t+1) = g(t), W[t+1] = w1, K[t+1]
+        hkw_next  = g_q + k_q + w1;
     end
+
+    // Untuk ronde 0 saat start: h = H7 awal, K[0], W[0] = kata teratas blok
+    assign hkw_first = H_INIT[31:0] + k_const(6'd0) + block[511:480];
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            w_q   <= '0;
+            w_q     <= '0;
             {a_q, b_q, c_q, d_q, e_q, f_q, g_q, h_q} <= H_INIT;
-            rnd_q <= '0;
-            busy  <= 1'b0;
-            done  <= 1'b0;
+            rnd_q   <= '0;
+            phase_q <= 1'b0;
+            fin_q   <= 1'b0;
+            hkw_q   <= '0;
+            k_q     <= '0;
+            t1_q    <= '0;
+            t2_q    <= '0;
+            wn_q    <= '0;
+            digest  <= '0;
+            busy    <= 1'b0;
+            done    <= 1'b0;
         end else begin
             done <= 1'b0;
             if (!busy) begin
                 if (start) begin
                     // Muat blok baru dan nilai awal hash
-                    w_q   <= block;
+                    w_q     <= block;
                     {a_q, b_q, c_q, d_q, e_q, f_q, g_q, h_q} <= H_INIT;
-                    rnd_q <= '0;
-                    busy  <= 1'b1;
+                    rnd_q   <= '0;
+                    phase_q <= 1'b0;
+                    fin_q   <= 1'b0;
+                    hkw_q   <= hkw_first;
+                    k_q     <= k_const(6'd1);
+                    busy    <= 1'b1;
                 end
+            end else if (fin_q) begin
+                // Finalisasi: digest = H0 + nilai kerja (hanya satu blok)
+                digest <= {
+                    a_q + H_INIT[255:224], b_q + H_INIT[223:192],
+                    c_q + H_INIT[191:160], d_q + H_INIT[159:128],
+                    e_q + H_INIT[127:96],  f_q + H_INIT[95:64],
+                    g_q + H_INIT[63:32],   h_q + H_INIT[31:0]
+                };
+                fin_q <= 1'b0;
+                busy  <= 1'b0;
+                done  <= 1'b1;
+            end else if (!phase_q) begin
+                // Fase 0: simpan T1, T2 dan W[t+16]
+                t1_q    <= t1;
+                t2_q    <= t2;
+                wn_q    <= w_new;
+                phase_q <= 1'b1;
             end else begin
-                // Ronde ke-rnd_q
+                // Fase 1: ronde ke-rnd_q selesai
                 h_q <= g_q;
                 g_q <= f_q;
                 f_q <= e_q;
-                e_q <= d_q + t1;
+                e_q <= d_q + t1_q;
                 d_q <= c_q;
                 c_q <= b_q;
                 b_q <= a_q;
-                a_q <= t1 + t2;
-                w_q <= {w_q[479:0], w_new};
-                rnd_q <= rnd_q + 1'b1;
-                if (rnd_q == 6'd63) begin
-                    busy <= 1'b0;
-                    done <= 1'b1;
-                end
+                a_q <= t1_q + t2_q;
+                w_q <= {w_q[479:0], wn_q};
+                hkw_q   <= hkw_next;
+                k_q     <= k_const(rnd_q + 6'd2);
+                rnd_q   <= rnd_q + 1'b1;
+                phase_q <= 1'b0;
+                if (rnd_q == 6'd63) fin_q <= 1'b1;
             end
         end
     end
-
-    // Hasil akhir: H0 + nilai kerja (hanya satu blok)
-    assign digest = {
-        a_q + H_INIT[255:224], b_q + H_INIT[223:192],
-        c_q + H_INIT[191:160], d_q + H_INIT[159:128],
-        e_q + H_INIT[127:96],  f_q + H_INIT[95:64],
-        g_q + H_INIT[63:32],   h_q + H_INIT[31:0]
-    };
 
 endmodule

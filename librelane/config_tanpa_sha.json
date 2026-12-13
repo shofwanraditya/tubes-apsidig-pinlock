@@ -8,9 +8,9 @@
         "dir::../src/pin_lock_datapath.sv",
         "dir::../src/pin_lock_core.sv"
     ],
-    "SYNTH_PARAMETERS": ["USE_SHA256=0"],
+    "SYNTH_PARAMETERS": ["USE_SHA256=0", "CLK_FREQ_HZ=40000000"],
     "CLOCK_PORT": "clk",
-    "CLOCK_PERIOD": 20,
+    "CLOCK_PERIOD": 25,
 
     "FP_SIZING": "absolute",
     "DIE_AREA": [0, 0, 180, 180],

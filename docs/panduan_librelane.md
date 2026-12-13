@@ -64,7 +64,7 @@ Nama folder step memakai nomor urut dan bisa sedikit berbeda antar versi; cari d
 | Yosys | `*-yosys-synthesis/reports/stat*.rpt` | jumlah sel per jenis, flip-flop, luas sel | bagian RTL mana yang paling banyak sel (perkiraan: `sha256_core`, yaitu jendela W 512 bit, register a..h, tujuh penjumlah 32 bit, dan register hash 256 bit) |
 | OpenSTA | `*-openroad-sta*/**/summary.rpt`, `max.rpt`, `min.rpt` | WNS/TNS setup dan hold, critical path, clock maksimum | sel dan net apa yang membentuk critical path (perkiraan: rantai penjumlah T1 = h + Σ1(e) + Ch + K + W lalu e = d + T1 di `sha256_core`) |
 | OpenROAD floorplan/placement | `metrics.csv`, log floorplan | die/core size, utilisasi, kerapatan | luas ditentukan logika, I/O, atau routing |
-| OpenROAD power | `*-openroad-sta*/**/power.rpt` | daya internal, switching, leakage | blok mana yang dominan dan mengapa (clock ke sekitar 1100 flip-flop; SHA hanya aktif 64 siklus per tekan `#`, sehingga daya clock tree dan register kemungkinan dominan) |
+| OpenROAD power | `*-openroad-sta*/**/power.rpt` | daya internal, switching, leakage | blok mana yang dominan dan mengapa (clock ke sekitar 1100 flip-flop; SHA hanya aktif 129 siklus per tekan `#`, sehingga daya clock tree dan register kemungkinan dominan) |
 | Routing & signoff | `*-magic-drc`, `*-klayout-drc`, `*-netgen-lvs`, antena | wirelength, DRC, LVS, antena | layout bersih atau tidak, asal pelanggaran |
 
 Ringkasan semua angka juga ada di `runs/<RUN>/final/metrics.csv` dan `metrics.json`.

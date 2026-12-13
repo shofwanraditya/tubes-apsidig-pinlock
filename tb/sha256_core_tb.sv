@@ -3,7 +3,7 @@
 // Testbench self-checking untuk sha256_core.
 // Vektor dari tb/golden/sha256_vectors.py (hashlib): pesan kosong, "abc"
 // (contoh FIPS 180-4), pesan 55 byte, dan pesan acak. Diperiksa: digest,
-// lama perhitungan (64 siklus busy), pulsa done, dan start saat busy.
+// lama perhitungan (129 siklus busy), pulsa done, dan start saat busy.
 // ============================================================================
 `timescale 1ns/1ps
 
@@ -69,7 +69,7 @@ module sha256_core_tb;
             block = ~v_block;          // blok diubah: core harus sudah menyimpannya
             check(busy, "busy tidak naik setelah start");
             cycles = 0;
-            while (!done && cycles <= 100) begin
+            while (!done && cycles <= 200) begin
                 @(negedge clk);
                 cycles++;
                 if (i == 1 && cycles == 10) begin
@@ -79,7 +79,7 @@ module sha256_core_tb;
                     cycles++;
                 end
             end
-            check(cycles == 64, $sformatf("vektor %0d: lama %0d siklus, harus 64", i, cycles));
+            check(cycles == 129, $sformatf("vektor %0d: lama %0d siklus, harus 129", i, cycles));
             check(digest == v_digest, $sformatf("vektor %0d: digest %h, harus %h", i, digest, v_digest));
             @(negedge clk);
             check(!done && !busy, $sformatf("vektor %0d: done harus pulsa 1 siklus", i));

@@ -31,6 +31,8 @@ FPGA: buka `fpga/de1soc/pin_lock.qpf` di Quartus, Compile, lalu Program. Lihat `
 
 ASIC: lihat `docs/panduan_librelane.md`.
 
+Hasil: `docs/hasil_fpga.md` (Quartus), `docs/hasil_librelane.md` (LibreLane run 1-7, dengan vs tanpa SHA), `docs/perbandingan_fpga_asic.md` (tabel FPGA vs ASIC).
+
 ## Status
 
 | Item | Status |
